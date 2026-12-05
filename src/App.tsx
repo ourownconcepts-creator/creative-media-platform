@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AuthDialog from "./components/AuthDialog";
+import PasswordReset from "./components/PasswordReset";
 import {
   ArrowRight,
   AudioLines,
@@ -81,7 +82,7 @@ function App() {
   const [search, setSearch] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [saved, setSaved] = useState<number[]>([]);
-  const [authMode, setAuthMode] = useState<"sign-in" | "sign-up" | null>(null);
+  const [authMode, setAuthMode] = useState<"sign-in" | "sign-up" | "forgot-password" | null>(null);
 
   const visibleContent = content.filter((item) => {
     const matchesCategory = activeCategory === "All" || item.category === activeCategory;
