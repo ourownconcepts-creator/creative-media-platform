@@ -18,7 +18,7 @@ Frontend discovery prototype and backend foundation are in progress. Authenticat
 3. Set `DATABASE_URL` and generate `BETTER_AUTH_SECRET` using `openssl rand -base64 32`.
 4. Configure SMTP values for email verification and password reset.
 5. Run `npm install`.
-6. Apply migrations in order: `database/migrations/0001_initial_platform_schema.sql`, then `database/migrations/0002_better_auth.sql`.
+6. Apply the ordered PostgreSQL migrations with `npm run db:migrate` (the database role must be allowed to create the `pgcrypto` extension if it is not already installed).
 7. Start the frontend with `npm run dev` and the API with `npm run dev:api`.
 
 ## Authentication
@@ -35,6 +35,6 @@ Email delivery uses generic SMTP through Nodemailer. Verification and reset emai
 ## Checks
 Run `npm run typecheck` and `npm run build`.
 
-The first PostgreSQL migration is `database/migrations/0001_initial_platform_schema.sql`; the authentication migration is `database/migrations/0002_better_auth.sql`. Drizzle definitions are in `api/src/db/schema.ts` and `api/src/db/auth-schema.ts`. Database credentials must remain server-only.
+The PostgreSQL migrations are in `database/migrations/` and are applied in filename order by `npm run db:migrate`, which records completed files in `platform_migrations`. Drizzle definitions are in `api/src/db/schema.ts` and `api/src/db/auth-schema.ts`. Database credentials must remain server-only.
 
 Object storage, queue, CDN and transcoding providers remain deliberately unselected.
