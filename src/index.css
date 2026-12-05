@@ -130,3 +130,8 @@ h1, h2, h3, p { margin-top: 0; }
 .auth-switch { display: flex; justify-content: center; gap: 6px; margin-top: 22px; color: #a7aaa2; font-size: 11px; }
 .auth-switch button { padding: 0; border: 0; color: var(--accent); background: transparent; font-size: inherit; font-weight: 700; }
 @media (max-width: 480px) { .auth-dialog { padding: 28px 22px; } .auth-dialog h2 { font-size: 24px; } }
+
+.auth-forgot { display: block; margin: 15px auto 0; padding: 0; border: 0; color: var(--accent); background: transparent; font-size: 11px; font-weight: 700; }
+.auth-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); }
+.auth-page-dialog { width: min(100%, 440px); }
+.auth-page-dialog form { display: grid; gap: 15px; }
