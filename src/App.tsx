@@ -95,6 +95,10 @@ function App() {
     setSaved((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
   };
 
+  if (window.location.pathname === "/reset-password") {
+    return <PasswordReset onBackToHome={() => { window.history.replaceState({}, "", "/"); window.location.reload(); }} />;
+  }
+
   return (
     <div className="app-shell">
       <header className="topbar">
