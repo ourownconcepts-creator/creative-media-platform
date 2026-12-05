@@ -79,7 +79,7 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: true,
     revokeSessionsOnPasswordReset: true,
-    sendResetPassword: ({ user, url }) => {
+    sendResetPassword: async ({ user, url }) => {
       void sendAuthEmail({
         to: user.email,
         subject: "Reset your Creative Media password",
@@ -88,7 +88,7 @@ export const auth = betterAuth({
     },
   },
   emailVerification: {
-    sendVerificationEmail: ({ user, url }) => {
+    sendVerificationEmail: async ({ user, url }) => {
       void sendAuthEmail({
         to: user.email,
         subject: "Verify your Creative Media email",
