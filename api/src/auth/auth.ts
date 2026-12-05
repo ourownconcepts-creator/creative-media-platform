@@ -63,28 +63,6 @@ export const auth = betterAuth({
         }),
       },
     },
-  },
-  databaseHooks: {
-    user: {
-      create: {
-        before: async (user) => ({
-          data: {
-            ...user,
-            email: user.email.trim().toLowerCase(),
-            name: user.name.trim(),
-          },
-        }),
-      },
-      update: {
-        before: async (user) => ({
-          data: {
-            ...user,
-            ...(user.email ? { email: user.email.trim().toLowerCase() } : {}),
-            updatedAt: new Date(),
-          },
-        }),
-      },
-    },
     session: {
       create: {
         before: async (session) => {
