@@ -22,7 +22,7 @@ Frontend discovery prototype and backend foundation are in progress. Authenticat
 7. Start the frontend with `npm run dev` and the API with `npm run dev:api`.
 
 ## Authentication
-Better Auth is mounted at `/api/auth/*`. It provides email/password sign-up and sign-in, database-backed sessions, email verification, password reset and sign-out. The authenticated profile endpoint is `GET /api/v1/me`.
+Better Auth is mounted at `/api/auth/*`. It provides email/password sign-up and sign-in, database-backed sessions, email verification, password reset and sign-out. The authenticated profile endpoint is `GET /api/v1/me`. The frontend includes sign-up, sign-in, password-reset request and password-reset completion screens.
 
 The Better Auth user model maps to the existing `users` table. Platform user IDs remain UUIDs and existing content ownership foreign keys remain valid. Authentication accounts, sessions and verification tokens are stored in separate auth tables. No ArtistrySynk account is required.
 
