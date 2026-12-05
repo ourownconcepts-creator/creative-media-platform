@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AuthDialog from "./components/AuthDialog";
 import {
   ArrowRight,
   AudioLines,
@@ -80,6 +81,7 @@ function App() {
   const [search, setSearch] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [saved, setSaved] = useState<number[]>([]);
+  const [authMode, setAuthMode] = useState<"sign-in" | "sign-up" | null>(null);
 
   const visibleContent = content.filter((item) => {
     const matchesCategory = activeCategory === "All" || item.category === activeCategory;
@@ -112,8 +114,8 @@ function App() {
             <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search creators and content" />
             <kbd>⌘ K</kbd>
           </label>
-          <button className="button button-quiet sign-in">Sign in</button>
-          <button className="button button-primary join-button">Join free <ArrowRight size={16} /></button>
+          <button className="button button-quiet sign-in" onClick={() => setAuthMode("sign-in")}>Sign in</button>
+          <button className="button button-primary join-button" onClick={() => setAuthMode("sign-up")}>Join free <ArrowRight size={16} /></button>
           <button className="icon-button mobile-menu-button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Toggle menu">
             {mobileMenuOpen ? <X /> : <Menu />}
           </button>
@@ -128,6 +130,8 @@ function App() {
         </nav>
       )}
 
+      {authMode && <AuthDialog mode={authMode} onClose={() => setAuthMode(null)} onModeChange={setAuthMode} />}
+
       <main>
         <section className="hero" id="about">
           <div className="hero-copy">
@@ -135,7 +139,7 @@ function App() {
             <h1>Your work deserves<br /><span>to be discovered.</span></h1>
             <p>Publish what you create. Find what moves you. A shared space for music, films, photography, stories and everything in between.</p>
             <div className="hero-actions">
-              <button className="button button-primary button-large"><UploadCloud size={18} /> Start publishing</button>
+              <button className="button button-primary button-large" onClick={() => setAuthMode("sign-up")}><UploadCloud size={18} /> Start publishing</button>
               <a className="text-link" href="#discover">Explore the community <ArrowRight size={16} /></a>
             </div>
             <div className="hero-proof">
@@ -200,7 +204,7 @@ function App() {
             <h2>Don't wait for permission to create.</h2>
             <p>Start with what you have. Publish from wherever you are. Let people find your work.</p>
           </div>
-          <button className="button button-dark">Create your free account <ArrowRight size={16} /></button>
+          <button className="button button-dark" onClick={() => setAuthMode("sign-up")}>Create your free account <ArrowRight size={16} /></button>
         </section>
       </main>
 
