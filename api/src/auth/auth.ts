@@ -40,6 +40,40 @@ export const auth = betterAuth({
   session: { modelName: "auth_sessions" },
   account: { modelName: "auth_accounts" },
   verification: { modelName: "auth_verifications" },
+  databaseHooks: {
+    user: {
+      create: {
+        before: async (user) => ({
+          data: {
+            ...user,
+            email: user.email.trim().toLowerCase(),
+            name: user.name.trim(),
+          },
+        }),
+      },
+      update: {
+        before: async (user) => ({
+          data: {
+            ...user,
+            ...(user.email ? { email: user.email.trim().toLowerCase() } : {}),
+            updatedAt: new Date(),
+          },
+        }),
+      },
+    },
+  },
+  rateLimit: {
+    enabled: true,
+    window: 60,
+    max: 100,
+    storage: "memory",
+    customRules: {
+      "/sign-up/email": { window: 60, max: 5 },
+      "/sign-in/email": { window: 60, max: 10 },
+      "/request-password-reset": { window: 60, max: 5 },
+      "/reset-password": { window: 60, max: 10 },
+    },
+  },
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
