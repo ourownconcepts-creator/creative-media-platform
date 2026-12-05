@@ -1,4 +1,5 @@
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import { X } from "lucide-react";
 import { authClient } from "../lib/auth-client";
 
