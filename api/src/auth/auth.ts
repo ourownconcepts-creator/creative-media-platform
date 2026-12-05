@@ -37,6 +37,9 @@ export const auth = betterAuth({
       },
     },
   },
+  session: { modelName: "auth_sessions" },
+  account: { modelName: "auth_accounts" },
+  verification: { modelName: "auth_verifications" },
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
