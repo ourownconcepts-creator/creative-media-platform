@@ -13,6 +13,7 @@ export const auth = betterAuth({
   trustedOrigins: [env.APP_ORIGIN],
   database: drizzleAdapter(db, {
     provider: "pg",
+    transaction: true,
     schema: {
       user: users,
       session: authSessions,
