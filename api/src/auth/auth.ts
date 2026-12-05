@@ -30,7 +30,7 @@ export const auth = betterAuth({
     },
     additionalFields: {
       accountStatus: {
-        type: ["active", "suspended", "closed"],
+        type: "string",
         required: false,
         defaultValue: "active",
         input: false,
