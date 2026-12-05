@@ -3,6 +3,7 @@ import cors from "@fastify/cors";
 import { env } from "./config/env.js";
 import { pool } from "./db/client.js";
 import { healthRoutes } from "./routes/health.js";
+import { authRoutes } from "./auth/routes.js";
 
 const app = Fastify({
   logger: {
@@ -18,6 +19,7 @@ await app.register(cors, {
   methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
 });
 
+await app.register(authRoutes);
 await app.register(healthRoutes, { prefix: "/api/v1" });
 
 app.addHook("onClose", async () => {
