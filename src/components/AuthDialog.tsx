@@ -82,7 +82,7 @@ export default function AuthDialog({ mode, onClose, onModeChange }: Props) {
           {mode !== "forgot-password" && (
             <label>
               Password
-              <input type="password" autoComplete={mode === "sign-up" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} required minLength={8} />
+              <input type="password" autoComplete={mode === "sign-up" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} required minLength={8} maxLength={128} />
             </label>
           )}
           {error && <div className="auth-error" role="alert">{error}</div>}
