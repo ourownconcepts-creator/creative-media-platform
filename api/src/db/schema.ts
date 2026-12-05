@@ -7,6 +7,7 @@ import {
   jsonb,
   pgEnum,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uniqueIndex,
@@ -105,7 +106,7 @@ export const contentAssets = pgTable("content_assets", {
   sortOrder: integer("sort_order").notNull().default(0),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (table) => ({
-  itemAssetRoleUnique: uniqueIndex("content_assets_item_asset_role_uq").on(table.contentItemId, table.mediaAssetId, table.role),
+  pk: primaryKey({ columns: [table.contentItemId, table.mediaAssetId, table.role] }),
   mediaAsset: index("content_assets_media_idx").on(table.mediaAssetId),
   sortOrderNonnegative: check("content_assets_sort_order_nonnegative", sql`${table.sortOrder} >= 0`),
 }));
@@ -127,7 +128,7 @@ export const collectionItems = pgTable("collection_items", {
   sortOrder: integer("sort_order").notNull().default(0),
   addedAt: timestamp("added_at", { withTimezone: true }).notNull().defaultNow(),
 }, (table) => ({
-  collectionContentUnique: uniqueIndex("collection_items_collection_content_uq").on(table.collectionId, table.contentItemId),
+  pk: primaryKey({ columns: [table.collectionId, table.contentItemId] }),
   contentIndex: index("collection_items_content_idx").on(table.contentItemId),
   sortOrderNonnegative: check("collection_items_sort_order_nonnegative", sql`${table.sortOrder} >= 0`),
 }));
@@ -136,13 +137,13 @@ export const follows = pgTable("follows", {
   followerUserId: uuid("follower_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   creatorProfileId: uuid("creator_profile_id").notNull().references(() => creatorProfiles.id, { onDelete: "cascade" }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-}, (table) => ({ followerCreatorUnique: uniqueIndex("follows_follower_creator_uq").on(table.followerUserId, table.creatorProfileId) }));
+}, (table) => ({ pk: primaryKey({ columns: [table.followerUserId, table.creatorProfileId] }) }));
 
 export const savedContent = pgTable("saved_content", {
   userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   contentItemId: uuid("content_item_id").notNull().references(() => contentItems.id, { onDelete: "cascade" }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-}, (table) => ({ userContentUnique: uniqueIndex("saved_content_user_content_uq").on(table.userId, table.contentItemId) }));
+}, (table) => ({ pk: primaryKey({ columns: [table.userId, table.contentItemId] }) }));
 
 export const contentReports = pgTable("content_reports", {
   id: uuid("id").defaultRandom().primaryKey(),
