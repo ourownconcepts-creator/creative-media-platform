@@ -10,21 +10,31 @@ Universal creative publishing and distribution for audio, video, images and docu
 - Mobile-first and low-data-conscious experience.
 
 ## Current status
-Foundation scaffold. The current frontend is a static responsive discovery prototype with sample content. Authentication, backend APIs, database, real uploads, media processing, streaming, advertising and payouts are not yet implemented.
+Frontend discovery prototype and backend foundation are in progress. Authentication is implemented with Better Auth on the backend; real uploads, media processing, streaming, advertising and payouts are not yet implemented.
 
 ## Local development
 1. Install Node.js 22 LTS and PostgreSQL.
-2. Copy `.env.example` to `.env` and set `DATABASE_URL` for your local database.
-3. Run `npm install`.
-4. Start the frontend with `npm run dev`.
-5. Start the API with `npm run dev:api`.
+2. Copy `.env.example` to `.env`.
+3. Set `DATABASE_URL` and generate `BETTER_AUTH_SECRET` using `openssl rand -base64 32`.
+4. Configure SMTP values for email verification and password reset.
+5. Run `npm install`.
+6. Apply migrations in order: `database/migrations/0001_initial_platform_schema.sql`, then `database/migrations/0002_better_auth.sql`.
+7. Start the frontend with `npm run dev` and the API with `npm run dev:api`.
 
-The API health endpoints are `/api/v1/health` and `/api/v1/health/ready`.
+## Authentication
+Better Auth is mounted at `/api/auth/*`. It provides email/password sign-up and sign-in, database-backed sessions, email verification, password reset and sign-out. The authenticated profile endpoint is `GET /api/v1/me`.
+
+The Better Auth user model maps to the existing `users` table. Platform user IDs remain UUIDs and existing content ownership foreign keys remain valid. Authentication accounts, sessions and verification tokens are stored in separate auth tables. No ArtistrySynk account is required.
+
+Email delivery uses generic SMTP through Nodemailer. Verification and reset emails will not be delivered until SMTP is configured. Never use a placeholder auth secret in production.
+
+## API health
+- `/api/v1/health`
+- `/api/v1/health/ready`
 
 ## Checks
-`npm run typecheck` and `npm run build`.
+Run `npm run typecheck` and `npm run build`.
 
-## Backend foundation
-The first PostgreSQL migration is in `database/migrations/0001_initial_platform_schema.sql`. Drizzle schema definitions are in `api/src/db/schema.ts`. Apply migrations through a controlled migration runner; do not expose database credentials to the browser.
+The first PostgreSQL migration is `database/migrations/0001_initial_platform_schema.sql`; the authentication migration is `database/migrations/0002_better_auth.sql`. Drizzle definitions are in `api/src/db/schema.ts` and `api/src/db/auth-schema.ts`. Database credentials must remain server-only.
 
-Authentication, object storage and queue providers remain deliberately unselected. See `docs/TECH_STACK_DECISIONS.md`, `docs/DATA_MODEL.md`, `docs/API_CONTRACT_V1.md` and `docs/SECURITY_BASELINE.md`.
+Object storage, queue, CDN and transcoding providers remain deliberately unselected.
