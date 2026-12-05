@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
+import { eq } from "drizzle-orm";
 import { db } from "../db/client.js";
 import { users } from "../db/schema.js";
 import { authAccounts, authSessions, authVerifications } from "../db/auth-schema.js";
@@ -60,6 +61,41 @@ export const auth = betterAuth({
             updatedAt: new Date(),
           },
         }),
+      },
+    },
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        before: async (user) => ({
+          data: {
+            ...user,
+            email: user.email.trim().toLowerCase(),
+            name: user.name.trim(),
+          },
+        }),
+      },
+      update: {
+        before: async (user) => ({
+          data: {
+            ...user,
+            ...(user.email ? { email: user.email.trim().toLowerCase() } : {}),
+            updatedAt: new Date(),
+          },
+        }),
+      },
+    },
+    session: {
+      create: {
+        before: async (session) => {
+          const [user] = await db
+            .select({ accountStatus: users.accountStatus })
+            .from(users)
+            .where(eq(users.id, session.userId))
+            .limit(1);
+          if (!user || user.accountStatus !== "active") return false;
+          return { data: session };
+        },
       },
     },
   },
