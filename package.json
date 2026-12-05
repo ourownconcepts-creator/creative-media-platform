@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && tsc -p api/tsconfig.json && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit && tsc -p api/tsconfig.json",
-    "dev:api": "tsx watch api/src/server.ts"
+    "dev:api": "tsx watch api/src/server.ts",
+    "db:migrate": "tsx scripts/migrate.ts"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",
