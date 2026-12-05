@@ -78,21 +78,21 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: true,
     revokeSessionsOnPasswordReset: true,
-    sendResetPassword: async ({ user, url }) => {
-      await sendAuthEmail({
+    sendResetPassword: ({ user, url }) => {
+      void sendAuthEmail({
         to: user.email,
         subject: "Reset your Creative Media password",
         text: `Use this secure link to reset your password: ${url}\n\nIf you did not request this, ignore this email.`,
-      });
+      }).catch(() => console.error("Password reset email delivery failed"));
     },
   },
   emailVerification: {
-    sendVerificationEmail: async ({ user, url }) => {
-      await sendAuthEmail({
+    sendVerificationEmail: ({ user, url }) => {
+      void sendAuthEmail({
         to: user.email,
         subject: "Verify your Creative Media email",
         text: `Verify your email address using this secure link: ${url}\n\nIf you did not create this account, ignore this email.`,
-      });
+      }).catch(() => console.error("Verification email delivery failed"));
     },
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
