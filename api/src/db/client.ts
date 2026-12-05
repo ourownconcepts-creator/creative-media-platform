@@ -1,5 +1,7 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
+import * as authSchema from "./auth-schema.js";
+import { users } from "./schema.js";
 import { env } from "../config/env.js";
 
 export const pool = new Pool({
@@ -10,4 +12,6 @@ export const pool = new Pool({
   application_name: "creative-media-api",
 });
 
-export const db = drizzle(pool);
+export const db = drizzle(pool, {
+  schema: { ...authSchema, users },
+});
