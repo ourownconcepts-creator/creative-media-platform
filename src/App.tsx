@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AuthDialog from "./components/AuthDialog";
 import PasswordReset from "./components/PasswordReset";
+import { authClient } from "./lib/auth-client";
 import {
   ArrowRight,
   AudioLines,
@@ -83,6 +84,12 @@ function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [saved, setSaved] = useState<number[]>([]);
   const [authMode, setAuthMode] = useState<"sign-in" | "sign-up" | "forgot-password" | null>(null);
+  const { data: session, isPending: sessionPending } = authClient.useSession();
+
+  async function signOut() {
+    await authClient.signOut();
+    window.location.reload();
+  }
 
   const visibleContent = content.filter((item) => {
     const matchesCategory = activeCategory === "All" || item.category === activeCategory;
@@ -119,8 +126,17 @@ function App() {
             <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search creators and content" />
             <kbd>⌘ K</kbd>
           </label>
-          <button className="button button-quiet sign-in" onClick={() => setAuthMode("sign-in")}>Sign in</button>
-          <button className="button button-primary join-button" onClick={() => setAuthMode("sign-up")}>Join free <ArrowRight size={16} /></button>
+          {!sessionPending && session ? (
+            <>
+              <span className="signed-in-label">Hi, {session.user.name}</span>
+              <button className="button button-quiet sign-in" onClick={signOut}>Sign out</button>
+            </>
+          ) : (
+            <>
+              <button className="button button-quiet sign-in" onClick={() => setAuthMode("sign-in")}>Sign in</button>
+              <button className="button button-primary join-button" onClick={() => setAuthMode("sign-up")}>Join free <ArrowRight size={16} /></button>
+            </>
+          )}
           <button className="icon-button mobile-menu-button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Toggle menu">
             {mobileMenuOpen ? <X /> : <Menu />}
           </button>
@@ -132,6 +148,8 @@ function App() {
           <a href="#discover" onClick={() => setMobileMenuOpen(false)}>Discover</a>
           <a href="#creators" onClick={() => setMobileMenuOpen(false)}>Creators</a>
           <a href="#about" onClick={() => setMobileMenuOpen(false)}>About</a>
+          {session && <button className="mobile-sign-out" onClick={() => { setMobileMenuOpen(false); void signOut(); }}>Sign out</button>}
+          {!session && <button className="mobile-sign-in" onClick={() => { setMobileMenuOpen(false); setAuthMode("sign-in"); }}>Sign in</button>}
         </nav>
       )}
 
